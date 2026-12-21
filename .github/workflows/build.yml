@@ -25,12 +25,7 @@ jobs:
 
       - name: Fix Kotlin setter clash
         run: |
-          FILE=$(find source -name AppSettings.kt -type f | head -n 1)
-          if [ -z "$FILE" ]; then
-            echo "AppSettings.kt not found"
-            exit 1
-          fi
-          sed -i 's/setAnimations/updateAnimations/g' "$FILE"
+          find source -name '*.kt' -type f -print0 | xargs -0 sed -i 's/setAnimations/updateAnimations/g'
 
       - name: Build APK
         run: |
